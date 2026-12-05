@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <title>FIRST BLOOD — Highlight Forge</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/landing.css">
+  <link rel="stylesheet" href="/static/css/editor.css">
+  <link rel="stylesheet" href="/static/css/inspector.css">
+  <link rel="stylesheet" href="/static/css/timeline.css">
+  <link rel="stylesheet" href="/static/css/overlays.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="emblem" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="51" opacity=".24"/>
+        <path d="M60 3v9M60 108v9M3 60h9M108 60h9" opacity=".75"/>
+        <path d="M19 33a49 49 0 0 0 0 54M101 33a49 49 0 0 1 0 54" opacity=".68"/>
+        <circle cx="60" cy="60" r="42" stroke-dasharray="2 7" opacity=".32"/>
+        <path d="M45 78c-13-8-17-24-11-37 6-14 20-22 35-20 13 1 23 8 28 18-4 3-9 4-14 2 2 8-1 15-7 21-8 8-20 12-31 16Z" fill="currentColor" opacity=".1" stroke="none"/>
+        <path d="M40 55c-1-10 2-21 8-27 5 7 6 16 4 24M57 49c0-11 5-22 12-27 4 9 2 19-3 27"/>
+        <path d="M39 57c5-7 12-10 20-10 13 0 23 8 24 19 1 10-6 19-16 21-9 2-19-1-25-9-4-6-5-14-3-21Z"/>
+        <path d="M44 60l14-4M63 57l14 2M52 67l14-1"/>
+        <path d="M50 35l5 13M67 32l-3 17" opacity=".42"/>
+        <circle cx="60" cy="60" r="56" opacity=".1"/>
+      </g>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5H10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0l4.5-4.5M12 16l-4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20l10-10M14 4v4M12 6h4M18 10v3M16.5 11.5h3M8 3v2M7 4h2"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 12h8"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3L20 18M8.2 15.7L20 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M16 8V6.5A1.5 1.5 0 0 0 14.5 5h-9A1.5 1.5 0 0 0 4 6.5v9A1.5 1.5 0 0 0 5.5 17H8"/></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18 6l-8 6 8 6V6Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l8 6-8 6V6Z"/></symbol>
+    <symbol id="i-stepback" viewBox="0 0 24 24"><path d="M5 5v14M18 6l-8 6 8 6V6Z"/></symbol>
+    <symbol id="i-stepfwd" viewBox="0 0 24 24"><path d="M19 5v14M6 6l8 6-8 6V6Z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z"/><path d="M17 9.5a4 4 0 0 1 0 5M19.5 7a7.5 7.5 0 0 1 0 10"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></symbol>
+    <symbol id="i-mark-in" viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M10 12h10M15 7l5 5-5 5"/></symbol>
+    <symbol id="i-mark-out" viewBox="0 0 24 24"><path d="M18 4v16"/><path d="M14 12H4M9 7l-5 5 5 5"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M7 7H4M7 12H4M7 17H4M20 7h-3M20 12h-3M20 17h-3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19L12 3Z"/><path d="M12 9v5M12 17.2v.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5V19h18V8H12l-2-3H4.5A1.5 1.5 0 0 0 3 6.5v1Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.5 10A7 7 0 0 0 6 7.5L4 12M5.5 14A7 7 0 0 0 18 16.5l2-4.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-punch" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/><path d="M9 9l6 6M15 9l-6 6" opacity=".55"/></symbol>
+    <symbol id="i-shake" viewBox="0 0 24 24"><path d="M3 12c2.2-7 4.3-7 6.5 0s4.3 7 6.5 0 4.3-7 6.5 0"/><path d="M4 19h16" opacity=".4"/></symbol>
+    <symbol id="i-glitch" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-12h-6l1-8Z"/><path d="M2 5h4M18 19h4" opacity=".5"/></symbol>
+    <symbol id="i-none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-grain" viewBox="0 0 24 24"><circle cx="7" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="13" cy="5" r=".8" fill="currentColor" stroke="none"/><circle cx="18" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="5" cy="14" r=".8" fill="currentColor" stroke="none"/><circle cx="11" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r=".8" fill="currentColor" stroke="none"/><circle cx="8" cy="19" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="20" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-vignette" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><rect x="7" y="7.5" width="10" height="9" rx=".5" opacity=".4"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18M3 15h18" stroke-width="2.5"/></symbol>
+    <symbol id="i-scanlines" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></symbol>
+    <symbol id="i-equalizer" viewBox="0 0 24 24"><path d="M5 19V9M10 19V4M15 19v-7M20 19V7"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4.5 17.5a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4.2-4.2"/><circle cx="12" cy="17" r="1.3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c.5-4 3.2-6 7-6s6.5 2 7 6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.4 4.6L18 9l-4.6 1.4L12 15l-1.4-4.6L6 9l4.6-1.4L12 3Z"/><path d="M19 14l.7 2.3L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.7L19 14Z"/></symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24"><path d="M5 10.5a7 7 0 1 1 14 0c0 2.2-1 3.3-2.2 4.1-.5.4-.8.9-.8 1.5V18H8v-1.9c0-.6-.3-1.1-.8-1.5C6 13.8 5 12.7 5 10.5Z"/><circle cx="9.2" cy="10.5" r="1.4"/><circle cx="14.8" cy="10.5" r="1.4"/><path d="M12 13.4v1.8M10 18v2M14 18v2"/></symbol>
+  </svg>
+
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" id="brandHome" type="button" aria-label="First Blood home">
+        <span class="brand-mark"><svg><use href="#emblem"/></svg></span>
+        <span class="brand-type">
+          <strong>FIRST BLOOD</strong>
+          <small>HIGHLIGHT FORGE</small>
+        </span>
+      </button>
+      <span class="topbar-sep"></span>
+      <div class="topbar-context" id="landingContext">
+        <span class="live-dot"></span>
+        <span>LOCAL WORKSTATION</span>
+        <span class="context-slash">/</span>
+        <span class="dim">NO CLOUD</span>
+      </div>
+      <div class="topbar-context is-hidden" id="editorContext">
+        <span class="context-label">NOW EDITING</span>
+        <input id="projectNameInput" class="project-name-input" value="" maxlength="80" spellcheck="false" aria-label="Project name">
+        <span id="sourceMetaChip" class="source-chip"></span>
+      </div>
+      <div class="topbar-actions">
+        <span class="privacy-pill"><svg class="icon"><use href="#i-lock"/></svg> LOCAL / PRIVATE</span>
+        <button id="newProjectBtn" class="btn btn-quiet is-hidden" type="button">
+          <svg class="icon"><use href="#i-plus"/></svg> NEW CUT
+        </button>
+        <button id="topExportBtn" class="btn btn-accent is-hidden" type="button" disabled>
+          EXPORT <svg class="icon"><use href="#i-export"/></svg>
+        </button>
+        <button id="helpBtn" class="icon-btn" type="button" title="วิธีใช้งาน / Keyboard shortcuts" aria-label="Help">
+          <svg class="icon"><use href="#i-info"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="landing" class="landing">
+      <div class="landing-grid-lines" aria-hidden="true"></div>
+      <div class="landing-watermark" aria-hidden="true">FB</div>
+
+      <div class="landing-inner">
+        <section class="hero">
+          <div class="kicker"><span class="kicker-rule"></span> HIGHLIGHT EDITOR / V1.0 <span class="kicker-tag">BUILT FOR CLUTCH PLAYS</span></div>
+          <h1>
+            <span>EVERY KILL.</span>
+            <span><em>EVERY</em> CLUTCH.</span>
+            <span class="blood">ONE REPLAY.</span>
+          </h1>
+          <p class="hero-copy">
+            ไม่ว่าจะเป็น first blood, multi-kill หรือช็อตเด็ด — ตัดเป็นช็อต
+            ใส่โทนสี เอฟเฟกต์ และปั๊มตรา <strong>KILL STAMP</strong> ตอนตีตายได้ในหน้าเดียว
+          </p>
+
+          <div class="hero-actions">
+            <button id="heroPickBtn" class="btn btn-bone btn-large" type="button">
+              <svg class="icon"><use href="#i-upload"/></svg>
+              SELECT FOOTAGE
+            </button>
+            <button id="resumeBtn" class="btn btn-outline btn-large is-hidden" type="button">
+              <svg class="icon"><use href="#i-refresh"/></svg>
+              <span>ทำต่อโปรเจกต์ล่าสุด</span>
+            </button>
+          </div>
+
+          <div class="workflow-strip">
+            <div class="workflow-step">
+              <span class="step-num">01</span>
+              <div><strong>INGEST</strong><p>โยนคลิปดิบเข้ามา</p></div>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">02</span>
+              <div><strong>FIND</strong><p>สแกนจังหวะไฮไลท์</p></div>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">03</span>
+              <div><strong>FORGE</strong><p>ตัดช็อต ใส่โทนสี</p></div>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">04</span>
+              <div><strong>EXPORT</strong><p>ส่งออกพร้อมโพสต์</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="upload-stage">
+          <div class="upload-stage-head">
+            <span>FOOTAGE INTAKE</span>
+            <span class="secure-label"><i></i> SECURE LOCAL LINK</span>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="เลือกไฟล์วิดีโอ">
+            <span class="corner corner-tl"></span>
+            <span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span>
+            <span class="corner corner-br"></span>
+            <div class="radar-emblem">
+              <span class="radar-ring r1"></span>
+              <span class="radar-ring r2"></span>
+              <span class="radar-sweep"></span>
+              <svg><use href="#emblem"/></svg>
+            </div>
+            <div class="dz-label">DROP FILE / 01</div>
+            <h2>ลากคลิปไฮไลท์<br>มาวางตรงนี้</h2>
+            <p class="dz-formats">MP4 · MOV · MKV · WEBM · AVI<br>สูงสุด 6 GB</p>
+            <button id="pickBtn" class="btn btn-bone" type="button">
+              <svg class="icon"><use href="#i-folder"/></svg>
+              เลือกไฟล์วิดีโอ
+            </button>
+            <p class="dz-privacy"><svg class="icon"><use href="#i-lock"/></svg> ไฟล์อยู่ในเครื่องคุณ 100%</p>
+            <input id="fileInput" type="file" accept="video/*,.mkv,.m2ts,.ts" hidden>
+          </div>
+
+          <div class="upload-stage-foot">
+            <span class="engine-label"><span class="engine-dot"></span> FFMPEG ENGINE</span>
+            <span id="engineStatus">CHECKING…</span>
+          </div>
+          <div class="upload-specs">
+            <div><span>OUTPUT</span><strong>UP TO 1080P / 60</strong></div>
+            <div><span>FORMATS</span><strong>9:16 · 4:5 · 1:1 · 16:9</strong></div>
+            <div><span>RENDER</span><strong>LOCAL / GPU-FREE</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="landing-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>AUTO HIGHLIGHT DETECTION</span><i></i><span>8 CINEMATIC TONES</span><i></i><span>KILL STAMP OVERLAY</span><i></i><span>IMPACT FX</span><i></i><span>SCENE SPLIT</span><i></i><span>VERTICAL EXPORT</span><i></i><span>NO WATERMARK</span><i></i>
+          <span>AUTO HIGHLIGHT DETECTION</span><i></i><span>8 CINEMATIC TONES</span><i></i><span>KILL STAMP OVERLAY</span><i></i><span>IMPACT FX</span><i></i><span>SCENE SPLIT</span><i></i><span>VERTICAL EXPORT</span><i></i><span>NO WATERMARK</span><i></i>
+        </div>
+      </div>
+
+      <footer class="landing-foot">
+        <span>FIRST BLOOD // HIGHLIGHT FORGE</span>
+        <span>LOCAL-FIRST VIDEO TOOLKIT <b>© 2026</b></span>
+      </footer>
+    </main>
+
+    <main id="editor" class="editor is-hidden">
+      <aside class="shots-panel panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">SHOT BIN</span>
+            <h2>ช็อตทั้งหมด <span id="shotCount">00</span></h2>
+          </div>
+          <span class="panel-index">01</span>
+        </div>
+
+        <div class="scan-actions">
+          <button id="scanBtn" class="scan-btn scan-btn-primary" type="button">
+            <span class="scan-btn-icon"><svg class="icon"><use href="#i-wand"/></svg></span>
+            <span class="scan-btn-text"><strong>AUTO HIGHLIGHT</strong><small>สแกนจังหวะพีคจากเสียง</small></span>
+            <span class="scan-btn-go"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button id="sceneBtn" class="scan-btn" type="button">
+            <span class="scan-btn-icon"><svg class="icon"><use href="#i-scan"/></svg></span>
+            <span class="scan-btn-text"><strong>AUTO SCENE SPLIT</strong><small>ซอยช็อตตามการเปลี่ยนฉาก</small></span>
+            <span class="scan-btn-go"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button id="killCutBtn" class="scan-btn scan-btn-kill" type="button">
+            <span class="scan-btn-icon"><svg class="icon"><use href="#i-crosshair"/></svg></span>
+            <span class="scan-btn-text"><strong>KILL CUT</strong><small>ตัดจังหวะตายจากเสียง + ภาพ</small></span>
+            <span class="scan-btn-go"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+        </div>
+
+        <div class="shot-list-head">
+          <span>SEQUENCE</span>
+          <span id="shotSummary">0 ช็อต · 0.0s</span>
+        </div>
+        <div id="shotList" class="shot-list"></div>
+
+        <div class="shots-footer">
+          <button id="addShotBtn" class="add-shot-btn" type="button">
+            <svg class="icon"><use href="#i-plus"/></svg> ADD SHOT
+          </button>
+          <button id="clearShotsBtn" class="icon-btn subtle" type="button" title="ล้างช็อตทั้งหมด">
+            <svg class="icon"><use href="#i-trash"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <section class="stage-panel">
+        <div class="stage-head">
+          <div class="stage-title">
+            <span class="eyebrow">PROGRAM MONITOR</span>
+            <span id="stageSourceLabel" class="stage-source">SOURCE</span>
+          </div>
+          <div class="stage-badges">
+            <button id="addKillBtn" class="kill-mark-btn" type="button" title="เพิ่มสัญลักษณ์ KILL ที่ตำแหน่ง playhead (K)">
+              <svg class="icon"><use href="#i-skull"/></svg>
+              <span>MARK KILL</span><kbd>K</kbd>
+            </button>
+            <span class="stage-badge-sep"></span>
+            <span class="tech-badge" id="previewResBadge">— × —</span>
+            <span class="tech-badge tech-badge-accent" id="previewAspectBadge">9:16</span>
+          </div>
+        </div>
+
+        <div id="stage" class="stage">
+          <div class="stage-ghost" aria-hidden="true">MONITOR</div>
+          <div class="stage-marks" aria-hidden="true">
+            <span class="mark tl"></span><span class="mark tr"></span>
+            <span class="mark bl"></span><span class="mark br"></span>
+          </div>
+          <div class="stage-side-label left" aria-hidden="true">FB / PREVIEW BAY</div>
+          <div class="stage-side-label right" aria-hidden="true">SIGNAL / LOCAL</div>
+
+          <div id="previewShell" class="preview-shell">
+            <video id="video" playsinline preload="metadata"></video>
+            <div id="gradeTint" class="preview-tint"></div>
+            <div id="vignetteOverlay" class="preview-vignette"></div>
+            <div id="grainOverlay" class="preview-grain"></div>
+            <div id="scanlinesOverlay" class="preview-scanlines"></div>
+            <div id="letterboxTop" class="preview-bar top"></div>
+            <div id="letterboxBottom" class="preview-bar bottom"></div>
+            <div id="glitchOverlay" class="preview-glitch"></div>
+            <div id="flashOverlay" class="preview-flash"></div>
+            <div id="killStampPreview" class="kill-stamp-preview" aria-hidden="true">
+              <img id="killStampImage" src="/static/img/kill-stamp.png" alt="">
+            </div>
+            <div class="preview-safe" id="safeFrame">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="preview-hud top">
+              <span id="previewShotTag">NO SHOT</span>
+              <span id="previewTimecode">00:00:00:00</span>
+            </div>
+            <div class="preview-hud bottom">
+              <span id="previewToneTag">ORIGINAL</span>
+              <span id="previewFxTag">NO FX</span>
+            </div>
+            <button id="bigPlayBtn" class="big-play" type="button" aria-label="เล่น / หยุด">
+              <svg class="icon"><use href="#i-play"/></svg>
+            </button>
+            <div class="preview-no-source" id="previewNoSource">
+              <svg><use href="#emblem"/></svg>
+              <span>NO SIGNAL</span>
+            </div>
+          </div>
+
+          <div class="stage-coord top-left">X 000 / Y 000</div>
+          <div class="stage-coord bottom-right"><span class="live-dot"></span> REC 709 / 8-BIT</div>
+        </div>
+
+        <div class="transport">
+          <div class="transport-side">
+            <button id="loopBtn" class="transport-btn is-active" type="button" title="เล่นวนช็อตที่เลือก (L)">
+              <svg class="icon"><use href="#i-loop"/></svg>
+            </button>
+            <div class="transport-range">
+              <span>IN <b id="inTimeLabel">00:00.0</b></span>
+              <span>OUT <b id="outTimeLabel">00:00.0</b></span>
+            </div>
+          </div>
+          <div class="transport-center">
+            <button id="prevShotBtn" class="transport-btn" type="button" title="ช็อตก่อนหน้า">
+              <svg class="icon"><use href="#i-prev"/></svg>
+            </button>
+            <button id="stepBackBtn" class="transport-btn" type="button" title="ถอย 1 เฟรม (←)">
+              <svg class="icon"><use href="#i-stepback"/></svg>
+            </button>
+            <button id="playBtn" class="transport-play" type="button" aria-label="เล่น / หยุด">
+              <svg class="icon play-icon"><use href="#i-play"/></svg>
+              <svg class="icon pause-icon"><use href="#i-pause"/></svg>
+            </button>
+            <button id="stepFwdBtn" class="transport-btn" type="button" title="เดินหน้า 1 เฟรม (→)">
+              <svg class="icon"><use href="#i-stepfwd"/></svg>
+            </button>
+            <button id="nextShotBtn" class="transport-btn" type="button" title="ช็อตถัดไป">
+              <svg class="icon"><use href="#i-next"/></svg>
+            </button>
+            <div class="transport-time">
+              <strong id="currentTimeLabel">00:00.000</strong>
+              <span>/</span>
+              <em id="durationLabel">00:00.000</em>
+            </div>
+          </div>
+          <div class="transport-side right">
+            <button id="markInBtn" class="mark-btn" type="button" title="ตั้งจุดเริ่มช็อต (I)">IN</button>
+            <button id="markOutBtn" class="mark-btn" type="button" title="ตั้งจุดจบช็อต (O)">OUT</button>
+            <button id="splitBtn" class="transport-btn with-label" type="button" title="แยกช็อตที่ตำแหน่ง playhead (S)">
+              <svg class="icon"><use href="#i-split"/></svg><span>SPLIT</span>
+            </button>
+            <button id="muteBtn" class="transport-btn" type="button" title="ปิด / เปิดเสียง (M)">
+              <svg class="icon mute-icon"><use href="#i-volume"/></svg>
+              <svg class="icon unmute-icon"><use href="#i-mute"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector-panel">
+        <div class="inspector-tabs">
+          <button class="inspector-tab is-active" data-tab="style" type="button">STYLE LAB <span>01</span></button>
+          <button class="inspector-tab" data-tab="export" type="button">EXPORT <span>02</span></button>
+        </div>
+
+        <div class="inspector-scroll">
+          <div id="stylePane" class="inspector-pane">
+            <div class="pane-heading">
+              <div>
+                <span class="eyebrow">LOOK DEVELOPMENT</span>
+                <h2>จัดโทน<span class="accent-dot">.</span></h2>
+              </div>
+              <span id="selectedShotBadge" class="shot-badge">—</span>
+            </div>
+
+            <div id="noShotNotice" class="no-shot-notice is-hidden">
+              <svg class="icon"><use href="#i-info"/></svg>
+              <p>เลือกช็อตจาก Shot Bin เพื่อปรับโทนสีและเอฟเฟกต์</p>
+            </div>
+
+            <div id="styleControls">
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>01</span><h3>COLOR GRADE</h3></div>
+                  <button id="resetStyleBtn" class="text-btn" type="button">RESET</button>
+                </div>
+                <div id="gradeGrid" class="grade-grid"></div>
+                <div class="range-head">
+                  <span>LOOK STRENGTH</span>
+                  <output id="strengthValue">62%</output>
+                </div>
+                <input id="strengthRange" class="range" type="range" min="0" max="100" value="62" step="1">
+                <div class="range-scale"><span>RAW</span><span>FULL</span></div>
+              </div>
+
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>02</span><h3>IMPACT FX</h3></div>
+                  <span class="section-note">ONE AT A TIME</span>
+                </div>
+                <div id="fxGrid" class="fx-grid"></div>
+              </div>
+
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>03</span><h3>SPEED / MOTION</h3></div>
+                  <span id="speedLengthNote" class="section-note">1×</span>
+                </div>
+                <div id="speedGrid" class="speed-grid"></div>
+                <p class="section-desc">สโลว์โมชันให้เห็นทุกเฟรม หรือเร่งความเร็วให้กระชับ — ความยาวและเสียงจะปรับตามอัตโนมัติ (คีย์ <kbd>[</kbd> <kbd>]</kbd>)</p>
+              </div>
+
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>04</span><h3>FINISHING</h3></div>
+                </div>
+                <div class="toggle-list" id="overlayToggles">
+                  <label class="toggle-row">
+                    <span class="toggle-icon"><svg class="icon"><use href="#i-grain"/></svg></span>
+                    <span class="toggle-copy"><strong>FILM GRAIN</strong><small>เพิ่มเท็กซ์เจอร์แบบฟิล์ม</small></span>
+                    <input type="checkbox" data-overlay="grain">
+                    <span class="switch"></span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-icon"><svg class="icon"><use href="#i-vignette"/></svg></span>
+                    <span class="toggle-copy"><strong>VIGNETTE</strong><small>ขอบมืดโฟกัสตรงกลาง</small></span>
+                    <input type="checkbox" data-overlay="vignette">
+                    <span class="switch"></span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-icon"><svg class="icon"><use href="#i-bars"/></svg></span>
+                    <span class="toggle-copy"><strong>CINEMA BARS</strong><small>แถบดำบน–ล่าง</small></span>
+                    <input type="checkbox" data-overlay="letterbox">
+                    <span class="switch"></span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-icon"><svg class="icon"><use href="#i-scanlines"/></svg></span>
+                    <span class="toggle-copy"><strong>SCANLINES</strong><small>เส้นสแกนแบบจอ CRT</small></span>
+                    <input type="checkbox" data-overlay="scanlines">
+                    <span class="switch"></span>
+                  </label>
+                </div>
+              </div>
+
+              <button id="applyAllBtn" class="btn btn-outline btn-wide" type="button">
+                <svg class="icon"><use href="#i-copy"/></svg> ใช้ลุคนี้กับทุกช็อต
+              </button>
+              <p class="preview-note"><svg class="icon"><use href="#i-info"/></svg> พรีวิวเป็นภาพประมาณ — ไฟล์จริงเรนเดอร์ด้วย FFmpeg</p>
+            </div>
+
+            <div class="inspector-section kill-stamp-section">
+              <div class="section-title">
+                <div><span>05</span><h3>KILL STAMP</h3></div>
+                <span id="killMarkerCount" class="section-note">0 MARKS</span>
+              </div>
+              <p class="section-desc">เลือกตราที่จะขึ้นตอนตีตาย แล้วกด <b>MARK KILL</b> ที่ตำแหน่งนั้น (คีย์ <kbd>K</kbd>) ตราจะขึ้นทั้งในพรีวิวและไฟล์จริง</p>
+              <div id="killStyleGrid" class="kill-style-grid"></div>
+              <button id="addKillInlineBtn" class="btn btn-outline btn-wide kill-add-btn" type="button">
+                <svg class="icon"><use href="#i-skull"/></svg>
+                MARK KILL AT PLAYHEAD <kbd>K</kbd>
+              </button>
+              <div id="killMarkerList" class="kill-marker-list"></div>
+            </div>
+          </div>
+
+          <div id="exportPane" class="inspector-pane is-hidden">
+            <div class="pane-heading">
+              <div>
+                <span class="eyebrow">FINAL DELIVERY</span>
+                <h2>ส่งออก<span class="accent-dot">.</span></h2>
+              </div>
+              <span class="render-local"><span class="live-dot"></span> LOCAL</span>
+            </div>
+
+            <div id="exportForm">
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>01</span><h3>FORMAT</h3></div>
+                  <span class="section-note">CENTER CROP</span>
+                </div>
+                <div id="aspectGrid" class="aspect-grid"></div>
+                <div class="format-readout">
+                  <span id="dimsLabel">1080 × 1920</span>
+                  <span>H.264 / AAC</span>
+                </div>
+              </div>
+
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>02</span><h3>FINISH</h3></div>
+                </div>
+                <div class="export-field">
+                  <label>FRAME RATE</label>
+                  <div class="segmented" id="fpsSegment">
+                    <button type="button" data-value="30" class="is-active">30 FPS</button>
+                    <button type="button" data-value="60">60 FPS</button>
+                  </div>
+                </div>
+                <div class="export-field">
+                  <label>QUALITY</label>
+                  <div class="segmented" id="qualitySegment">
+                    <button type="button" data-value="balanced" class="is-active">BALANCED</button>
+                    <button type="button" data-value="high">HIGH</button>
+                  </div>
+                </div>
+                <div class="export-field">
+                  <label>SHOT TRANSITION</label>
+                  <div class="segmented" id="transitionSegment">
+                    <button type="button" data-value="cut" class="is-active">HARD CUT</button>
+                    <button type="button" data-value="flash">FLASH</button>
+                    <button type="button" data-value="fade">FADE</button>
+                  </div>
+                </div>
+                <label class="toggle-row compact">
+                  <span class="toggle-icon"><svg class="icon"><use href="#i-equalizer"/></svg></span>
+                  <span class="toggle-copy"><strong>PUNCH AUDIO</strong><small>บีบอัดและปรับเสียงให้กระชับ</small></span>
+                  <input type="checkbox" id="audioBoostToggle" checked>
+                  <span class="switch"></span>
+                </label>
+              </div>
+
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>03</span><h3>MUSIC BED</h3></div>
+                  <span class="section-note">OPTIONAL</span>
+                </div>
+                <div id="musicEmpty" class="music-empty">
+                  <button id="musicAddBtn" class="music-add" type="button">
+                    <span class="music-add-icon"><svg class="icon"><use href="#i-music"/></svg></span>
+                    <span class="music-add-copy"><strong>เพิ่มเพลงประกอบ</strong><small>MP3 / WAV / M4A / OGG · LOCAL</small></span>
+                    <span class="music-add-plus">+</span>
+                  </button>
+                  <p>วนเพลงอัตโนมัติให้พอดีความยาวคลิป — ไฟล์เพลงอยู่ในเครื่องคุณเท่านั้น</p>
+                </div>
+                <div id="musicTrack" class="music-track is-hidden">
+                  <div class="music-head">
+                    <span class="music-art"><svg class="icon"><use href="#i-music"/></svg></span>
+                    <div class="music-copy">
+                      <strong id="musicName">—</strong>
+                      <small id="musicMeta">—</small>
+                    </div>
+                    <button id="musicPreviewBtn" class="music-icon-btn" type="button" title="ฟังตัวอย่าง">
+                      <svg class="icon"><use id="musicPreviewUse" href="#i-play"></use></svg>
+                    </button>
+                    <button id="musicRemoveBtn" class="music-icon-btn" type="button" title="ลบเพลง">
+                      <svg class="icon"><use href="#i-trash"></use></svg>
+                    </button>
+                  </div>
+                  <div class="range-head">
+                    <span>MUSIC LEVEL</span>
+                    <output id="musicVolumeValue">35%</output>
+                  </div>
+                  <input id="musicVolumeRange" class="range" type="range" min="0" max="100" step="1" value="35">
+                  <div class="segmented music-mode" id="musicModeSegment">
+                    <button type="button" data-music-mode="mix" class="is-active">MIX กับเสียงเกม</button>
+                    <button type="button" data-music-mode="replace">แทนเสียงเกม</button>
+                  </div>
+                  <p class="music-note" id="musicNote"></p>
+                  <button id="musicSwapBtn" class="text-btn music-swap" type="button">เปลี่ยนเพลง</button>
+                </div>
+                <input id="musicInput" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,audio/*" hidden>
+              </div>
+
+              <div class="inspector-section">
+                <div class="section-title">
+                  <div><span>04</span><h3>DELIVERY</h3></div>
+                </div>
+                <div class="delivery-options" id="deliveryOptions">
+                  <button type="button" data-mode="combined" class="delivery-card is-active">
+                    <span class="delivery-icon"><svg class="icon"><use href="#i-film"/></svg></span>
+                    <span><strong>ONE HIGHLIGHT REEL</strong><small>รวมทุกช็อตเป็นไฟล์เดียว</small></span>
+                    <span class="radio-mark"></span>
+                  </button>
+                  <button type="button" data-mode="separate" class="delivery-card">
+                    <span class="delivery-icon"><svg class="icon"><use href="#i-folder"/></svg></span>
+                    <span><strong>SEPARATE SHOTS</strong><small>แยกไฟล์ต่อช็อตใน ZIP</small></span>
+                    <span class="radio-mark"></span>
+                  </button>
+                </div>
+
+                <div class="export-summary">
+                  <div><span>SHOTS</span><strong id="sumShots">0</strong></div>
+                  <div><span>DURATION</span><strong id="sumDuration">00:00</strong></div>
+                  <div><span>EST. SIZE</span><strong id="sumSize">—</strong></div>
+                </div>
+
+                <button id="exportBtn" class="btn btn-accent btn-export" type="button">
+                  <span>RENDER HIGHLIGHT</span>
+                  <svg class="icon"><use href="#i-arrow-right"/></svg>
+                </button>
+                <p class="preview-note"><svg class="icon"><use href="#i-info"/></svg> ใช้เวลาตามความยาวคลิป — ห้ามปิดหน้าต่างระหว่างเรนเดอร์</p>
+              </div>
+            </div>
+
+            <div id="jobPanel" class="job-panel is-hidden">
+              <div class="job-state">
+                <span id="jobStateLabel" class="eyebrow">PROCESSING</span>
+                <span id="jobElapsed" class="job-elapsed">00:00</span>
+              </div>
+              <div class="job-percent"><strong id="jobPercent">0</strong><span>%</span></div>
+              <h3 id="jobTitle">กำลังเรนเดอร์…</h3>
+              <p id="jobMessage">เตรียมไฟล์</p>
+              <div class="progress-track"><span id="jobProgressBar"></span></div>
+              <div class="job-meta">
+                <span id="jobShots">0 / 0 SHOTS</span>
+                <span id="jobSize">LOCAL RENDER</span>
+              </div>
+              <button id="downloadBtn" class="btn btn-bone btn-wide is-hidden" type="button">
+                <svg class="icon"><use href="#i-download"/></svg>
+                <span>DOWNLOAD FILE</span>
+              </button>
+              <button id="jobBackBtn" class="btn btn-outline btn-wide is-hidden" type="button">
+                <svg class="icon"><use href="#i-chevron-left"/></svg>
+                กลับไปตั้งค่า
+              </button>
+              <button id="jobRetryBtn" class="btn btn-accent btn-wide is-hidden" type="button">
+                <svg class="icon"><use href="#i-refresh"/></svg>
+                ลองอีกครั้ง
+              </button>
+              <div id="jobError" class="job-error is-hidden"></div>
+              <div class="render-footprint">
+                <span>ENGINE / FFMPEG LOCAL</span>
+                <span>NO UPLOAD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="timeline-panel">
+        <div class="timeline-topbar">
+          <div class="timeline-heading">
+            <span class="eyebrow">SEQUENCE / SOURCE</span>
+            <strong>TIMELINE</strong>
+            <span id="timelineDuration">00:00.000</span>
+          </div>
+          <div class="timeline-meta">
+            <span><i class="legend-dot accent"></i> SELECTED</span>
+            <span><i class="legend-dot bone"></i> IN SEQUENCE</span>
+            <span id="timelineCount">0 SHOTS</span>
+          </div>
+        </div>
+
+        <div class="timeline-wrap">
+          <div id="tlRuler" class="tl-ruler"></div>
+          <div id="tlBody" class="tl-body">
+            <div class="tl-layers">
+              <canvas id="filmCanvas" class="film-canvas"></canvas>
+              <canvas id="waveCanvas" class="wave-canvas"></canvas>
+              <div class="tl-track-label film">FILMSTRIP</div>
+              <div class="tl-track-label wave">AUDIO</div>
+            </div>
+            <div id="tlShots" class="tl-shots"></div>
+            <div id="tlKills" class="tl-kills"></div>
+            <div id="tlPlayhead" class="tl-playhead"><span></span></div>
+            <div id="tlHoverTime" class="tl-hover-time"></div>
+          </div>
+        </div>
+
+        <div class="timeline-footer">
+          <div class="timeline-hints"><span>SPACE</span> PLAY/PAUSE <span>I/O</span> SET IN/OUT <span>S</span> SPLIT <span>DEL</span> DELETE</div>
+          <div class="timeline-source"><span class="live-dot"></span><span id="timelineSource">NO SOURCE</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="uploadOverlay" class="upload-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="ingest-card">
+      <div class="ingest-emblem">
+        <span class="ingest-ring"></span>
+        <svg><use href="#emblem"/></svg>
+      </div>
+      <span class="eyebrow" id="uploadKicker">FOOTAGE INTAKE / 01</span>
+      <h2 id="uploadTitle">กำลังรับไฟล์…</h2>
+      <p id="uploadSub">ถ่ายโอนไฟล์เข้าสู่เครื่องของคุณ</p>
+      <div class="ingest-progress"><span id="uploadProgressBar"></span></div>
+      <div class="ingest-meta">
+        <span id="uploadPercent">0%</span>
+        <span id="uploadMeta">LOCAL TRANSFER</span>
+      </div>
+      <button id="cancelUploadBtn" class="btn btn-outline" type="button">ยกเลิก</button>
+    </div>
+  </div>
+
+  <div id="busyOverlay" class="busy-overlay is-hidden" role="dialog" aria-modal="true">
+    <div class="busy-card">
+      <div class="busy-scan"><span></span></div>
+      <span class="eyebrow" id="busyKicker">ANALYSIS</span>
+      <h2 id="busyTitle">กำลังสแกน…</h2>
+      <p id="busySub">อ่านคลื่นเสียงและหาจังหวะพีค</p>
+      <div class="busy-dots"><i></i><i></i><i></i></div>
+      <button id="busyCancelBtn" class="btn btn-outline is-hidden" type="button">ยกเลิก</button>
+    </div>
+  </div>
+
+  <div id="modalRoot" class="modal-root is-hidden" role="presentation"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <div id="globalDrop" class="global-drop is-hidden"><div><svg class="icon"><use href="#i-upload"/></svg><strong>ปล่อยเพื่อนำเข้าคลิป</strong></div></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
