@@ -57,6 +57,17 @@ python app.py
 
 ---
 
+## Deploy บน Render Free
+
+1. Push โปรเจกต์ไป GitHub แล้วเลือก **New > Blueprint** ใน [Render Dashboard](https://dashboard.render.com/blueprints/new)
+2. เลือก repository และ deploy จาก `render.yaml`
+3. กำหนดค่า `FB_ACCESS_PASSWORD` เป็นรหัสผ่านที่คาดเดายากในหน้า Environment ของ Render ห้ามใส่รหัสผ่านใน GitHub
+4. เปิด URL ที่ Render ให้ แล้วกรอก username `highf` กับรหัสผ่านที่ตั้งไว้เมื่อเบราว์เซอร์ถาม
+
+แผน Free เหมาะกับทดลองใช้: บริการจะพักเมื่อไม่มีผู้ใช้ และไฟล์อัปโหลด/แคช/export ในเครื่องอาจหายเมื่อพักหรือ deploy ใหม่ อย่าใช้เก็บไฟล์สำคัญ และเนื่องจากทรัพยากรมีจำกัด การประมวลผลวิดีโอขนาดใหญ่อาจไม่สำเร็จ
+
+---
+
 ## ขั้นตอนทำงาน
 
 1. **INGEST** — ลากคลิปลงหน้าแรก หรือกด `SELECT FOOTAGE`

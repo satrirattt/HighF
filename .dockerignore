@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+data/
+bin/
+run-local-server.py
+/scratch_killscan.py
+/*.mp4
+/*.wav
+/*.jpg
+/*.png

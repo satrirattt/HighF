@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: highf
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: FB_REQUIRE_AUTH
+        value: "1"
+      - key: FB_ACCESS_USERNAME
+        value: highf
+      - key: FB_ACCESS_PASSWORD
+        sync: false

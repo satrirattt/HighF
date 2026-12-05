@@ -12,6 +12,7 @@ import json
 import math
 import os
 import re
+import secrets
 import shutil
 import subprocess
 import threading
@@ -23,7 +24,7 @@ from array import array
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, request, send_from_directory
 
 try:  # audioop is deprecated in 3.13 but still the fastest stdlib option on 3.12
     import audioop  # type: ignore
@@ -62,11 +63,11 @@ KILLSCAN_HEIGHT = 72
 
 
 def find_ffmpeg() -> str:
-    candidates = [
-        BASE_DIR / "bin" / "ffmpeg.exe",
-        BASE_DIR / "bin" / "ffmpeg",
-        Path(os.environ.get("FFMPEG_BINARY", "")),
-    ]
+    ffmpeg_name = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    candidates = [BASE_DIR / "bin" / ffmpeg_name]
+    configured_binary = os.environ.get("FFMPEG_BINARY")
+    if configured_binary:
+        candidates.append(Path(configured_binary))
     for candidate in candidates:
         try:
             if candidate and Path(candidate).is_file():
@@ -320,6 +321,37 @@ def make_preview(source: Path, folder: Path, meta: dict) -> str:
 app = Flask(__name__, static_folder=str(BASE_DIR / "static"), static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
 app.config["JSON_AS_ASCII"] = False
+AUTH_REQUIRED = os.environ.get("FB_REQUIRE_AUTH") == "1"
+ACCESS_USERNAME = os.environ.get("FB_ACCESS_USERNAME", "highf")
+ACCESS_PASSWORD = os.environ.get("FB_ACCESS_PASSWORD", "")
+
+if AUTH_REQUIRED and not ACCESS_PASSWORD:
+    raise RuntimeError("FB_ACCESS_PASSWORD is required when FB_REQUIRE_AUTH=1")
+
+
+@app.before_request
+def require_access_auth():
+    if not AUTH_REQUIRED or request.endpoint == "health_check":
+        return None
+
+    credentials = request.authorization
+    username = credentials.username if credentials else ""
+    password = credentials.password if credentials else ""
+    if secrets.compare_digest(
+        username.encode("utf-8"), ACCESS_USERNAME.encode("utf-8")
+    ) and secrets.compare_digest(password.encode("utf-8"), ACCESS_PASSWORD.encode("utf-8")):
+        return None
+
+    return Response(
+        "Authentication required",
+        401,
+        {"WWW-Authenticate": 'Basic realm="HighF", charset="UTF-8"'},
+    )
+
+
+@app.get("/healthz")
+def health_check():
+    return "ok", 200
 
 
 @app.get("/")
